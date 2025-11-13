@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Samsung Galaxy Mockup – Localhost Preview</title>
+  <style>
+    /* Center and background */
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background: radial-gradient(circle at top left, #cfd3d7, #9aa1a8);
+      font-family: system-ui, sans-serif;
+      overflow: hidden; /* Prevent scrollbars on the full page */
+    }
+
+    /* Outer phone shell */
+    .galaxy {
+      position: relative;
+      width: 412px;   /* Galaxy S23 approximate width */
+      height: 915px;  /* Galaxy S23 height */
+      background: #111;
+      border-radius: 50px;
+      box-shadow:
+        0 0 0 4px #444,          /* outer metallic rim */
+        0 0 0 8px #222,          /* deeper bezel edge */
+        0 30px 60px rgba(0,0,0,0.4); /* drop shadow */
+      overflow: hidden;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    /* Subtle curved glass effect */
+    .galaxy::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 50px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.08), transparent 60%);
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    /* Camera hole-punch */
+    .camera-hole {
+      position: absolute;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 14px;
+      height: 14px;
+      background: #000;
+      border-radius: 50%;
+      box-shadow:
+        inset 0 0 2px rgba(255,255,255,0.3),
+        0 0 3px rgba(0,0,0,0.5);
+      z-index: 10;
+    }
+
+    /* Screen area */
+    .screen {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 45px;
+      overflow: hidden;
+      background: #000;
+    }
+
+    /* Embedded site */
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      border-radius: inherit;
+      background: white;
+      overflow: hidden;
+      scrollbar-width: none; /* Hide scrollbars in Firefox */
+    }
+    iframe::-webkit-scrollbar {
+      display: none; /* Hide scrollbars in Chrome, Safari, Edge */
+    }
+
+    /* Side buttons (right side) */
+    .button {
+      position: absolute;
+      background: #333;
+      border-radius: 3px;
+      width: 4px;
+    }
+
+    .button.volume-up {
+      right: -4px;
+      top: 120px;
+      height: 50px;
+    }
+
+    .button.volume-down {
+      right: -4px;
+      top: 190px;
+      height: 50px;
+    }
+
+    .button.power {
+      left: -4px;
+      top: 160px;
+      height: 100px;
+    }
+
+    /* Bottom reflection shadow */
+    .shadow {
+      position: absolute;
+      bottom: -50px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 75%;
+      height: 25px;
+      background: radial-gradient(ellipse at center, rgba(0,0,0,0.4), transparent 70%);
+      border-radius: 50%;
+      z-index: -1;
+    }
+
+    /* Floating animation */
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="galaxy">
+    <div class="screen">
+      <iframe src="http://localhost:5173/login" title="Local Site Preview"></iframe>
+    </div>
+    <div class="camera-hole"></div>
+    <div class="button volume-up"></div>
+    <div class="button volume-down"></div>
+    <div class="button power"></div>
+    <div class="shadow"></div>
+  </div>
+</body>
+</html>
